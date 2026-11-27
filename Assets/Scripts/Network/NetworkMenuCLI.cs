@@ -1,16 +1,15 @@
+using System;
 using System.Collections.Generic;
-using Unity.Netcode;
 using UnityEngine;
 
-public class NetworkCLI : MonoBehaviour
+[RequireComponent(typeof(NetworkMenuClick))]
+public class NetworkMenuCLI : MonoBehaviour
 {
-	private NetworkManager netManager;
+	private NetworkMenuClick click;
 
 	void Start()
 	{
-		netManager = GetComponentInParent<NetworkManager>();
-
-		if (Application.isEditor) return;
+		click = GetComponentInParent<NetworkMenuClick>();
 
 		var args = GetCommandlineArgs();
 
@@ -19,13 +18,12 @@ public class NetworkCLI : MonoBehaviour
 			switch (mode)
 			{
 				case "server":
-					netManager.StartServer();
-					break;
+					throw new Exception("no server mode aviable");
 				case "host":
-					netManager.StartHost();
+					click.PlayHost();
 					break;
 				case "client":
-					netManager.StartClient();
+					click.PlayClient();
 					break;
 			}
 		}

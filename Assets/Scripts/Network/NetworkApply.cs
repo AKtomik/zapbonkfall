@@ -14,7 +14,7 @@ namespace NetworkSimple
 	{
 		private NetworkManager m_NetworkManager;
 
-		private void Awake()
+		private void Start()
 		{
 			m_NetworkManager = GetComponent<NetworkManager>();
 			if (SettingsStore.netHosting)
