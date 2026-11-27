@@ -27,13 +27,13 @@ public class GameManager : MonoBehaviour
     public void PlayerDied(GameObject deadTank)
     {
         Tank scriptDeadTank = deadTank.GetComponent<Tank>();
-        tanks.Remove(scriptDeadTank);
+        tanks.Remove(scriptDeadTank); //keep count of alive players
         if(tanks.Count == 1)
         {
             EndOfGame(tanks[0]);
         }
 
-        ///TESTING///
+        //Disable controller for player and NPC
         try
         {
             deadTank.GetComponent<ProtoNPC>().enabled = false;
@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
-        ///TEMPORAIRE///
+        ///TEMP///
         SceneManager.LoadScene("PhysicDev");
     }
 }

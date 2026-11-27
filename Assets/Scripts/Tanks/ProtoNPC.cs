@@ -24,16 +24,19 @@ public class ProtoNPC : MonoBehaviour
     {
         timer += Time.deltaTime;
 
+        //Random choice of direction
         if (randomChoice == 0)
-            direction = ((Vector2)player.position - rb.position).normalized;
+            direction = ((Vector2)player.position - rb.position).normalized; //Go towards player
         else if (randomChoice == 1)
-            direction = (rb.position - (Vector2)player.position).normalized;
+            direction = (rb.position - (Vector2)player.position).normalized;//Go away from player
 
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction.normalized, distance, hitLayers);
+        //else random direction
+
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction.normalized, distance, hitLayers); //check if a wall is forward
         Debug.DrawRay(transform.position, direction.normalized * distance, hit ? Color.green : Color.red);
         if (hit.collider)
         {
-            ChooseObjective();
+            ChooseObjective(); //if yes, changes direction
             return;
         }
 
