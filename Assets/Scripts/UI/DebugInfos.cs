@@ -20,8 +20,8 @@ public class DebugInfos : MonoBehaviour
 		if (!textComponent.enabled) return;
 		Vector2 movementVector = InputManager.ReadMovement2D();
 		textComponent.text = @$"debug
-		{Math.Round(movementVector.x, 2)} / {Math.Round(movementVector.y, 2)}
-		so cool!
-		";
+{Math.Round(movementVector.x, 2)} / {Math.Round(movementVector.y, 2)}
+so cool!
+";
 	}
 }

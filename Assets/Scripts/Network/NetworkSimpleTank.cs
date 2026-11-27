@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace NetworkSimple
 {
-	public class HelloWorldPlayer : NetworkBehaviour
+	public class NetworkSimpleTank : NetworkBehaviour
 	{
 		public NetworkVariable<Vector3> NetPosition = new NetworkVariable<Vector3>();
 

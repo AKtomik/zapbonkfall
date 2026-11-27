@@ -35,8 +35,8 @@ namespace NetworkSimple
 
 		private void StartButtons()
 		{
-			GUI.skin.button.fontSize = 100;
-			GUI.skin.label.fontSize = 50;
+			GUI.skin.button.fontSize = 40;
+			GUI.skin.label.fontSize = 20;
 			if (GUILayout.Button("Host")) m_NetworkManager.StartHost();
 			if (GUILayout.Button("Client")) m_NetworkManager.StartClient();
 			if (GUILayout.Button("Server")) m_NetworkManager.StartServer();
@@ -59,12 +59,12 @@ namespace NetworkSimple
 				if (m_NetworkManager.IsServer && !m_NetworkManager.IsClient)
 				{
 					foreach (ulong uid in m_NetworkManager.ConnectedClientsIds)
-						m_NetworkManager.SpawnManager.GetPlayerNetworkObject(uid).GetComponent<HelloWorldPlayer>().Rtp();
+						m_NetworkManager.SpawnManager.GetPlayerNetworkObject(uid).GetComponent<NetworkSimpleTank>().Rtp();
 				}
 				else
 				{
 					var playerObject = m_NetworkManager.SpawnManager.GetLocalPlayerObject();
-					var player = playerObject.GetComponent<HelloWorldPlayer>();
+					var player = playerObject.GetComponent<NetworkSimpleTank>();
 					player.Rtp();
 				}
 			}
