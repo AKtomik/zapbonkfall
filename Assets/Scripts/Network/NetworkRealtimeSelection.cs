@@ -7,7 +7,9 @@ namespace NetworkSimple
 	/// Add this component to the same GameObject as
 	/// the NetworkManager component.
 	/// </summary>
-	public class NetworkSimpleHost : MonoBehaviour
+	
+	[RequireComponent(typeof(NetworkManager))]
+	public class NetworkRealtimeSelection : MonoBehaviour
 	{
 		private NetworkManager m_NetworkManager;
 
