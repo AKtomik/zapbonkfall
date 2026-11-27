@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 public enum ClickType { Tap, Hold, Lift, None }
 
 public class ShootingController : MonoBehaviour
@@ -6,6 +7,7 @@ public class ShootingController : MonoBehaviour
     [Header("[REFERENCES]")]
     [SerializeField] private ControllerSettings _settings;
     [SerializeField] private Transform _firePoint;
+    [SerializeField] private TMP_Text bulletText;
 
     [Header("[BULLETS TYPES]")]
     [SerializeField] private GameObject _simpleBullet;
@@ -14,6 +16,10 @@ public class ShootingController : MonoBehaviour
     [SerializeField] private float _rotationSpeed = 6f;
     [Tooltip("General fire rate for all tap touch")]
     [SerializeField] private float _tapFireRate = 0.3f;
+    [SerializeField] private int _bulletTotal;
+    [SerializeField] private int _bulletLeft;
+    [SerializeField] private float reloadTimer = 0.7f;
+    private float timer;
 
     [Header("-> SubMachine Gun")]
     [SerializeField] private float _subMachineGunfireRate = 0.2f;
@@ -31,12 +37,32 @@ public class ShootingController : MonoBehaviour
     {
         _shooterMode = _settings.ShooterMode;
         _targetDirection = transform.up; /* Initialize position */
+        _bulletLeft = _bulletTotal;
     }
 
     private void Update()
     {
         //Apply Rotation
         transform.up = Vector3.RotateTowards(transform.up, _targetDirection, _rotationSpeed * Time.deltaTime, 0f);
+
+
+        bulletText.text = _bulletLeft.ToString();
+        if(_bulletLeft >= _bulletTotal)
+        {
+            timer = 0;
+            return;
+        }
+        timer += Time.deltaTime;
+        while (timer >= reloadTimer && _bulletLeft < _bulletTotal)
+        {
+            timer -= reloadTimer;
+            _bulletLeft++;
+        }
+    }
+
+    void FixedUpdate()
+    {
+        Debug.Log(_bulletLeft);
     }
 
     // --- Public calls (called by Controllers) --- //
@@ -101,9 +127,11 @@ public class ShootingController : MonoBehaviour
 
     private void Shoot(float fireRate) // Fire rate guard
     {
-        if (Time.time < _nextShotTimer) return;
+        if (Time.time < _nextShotTimer || _bulletLeft <= 0) return;
 
         SpawnBullet().Launch();
+        _bulletLeft--;
+        timer -= 0.1f;
         _nextShotTimer = Time.time + fireRate;
     }
     private Bullet SpawnBullet()
