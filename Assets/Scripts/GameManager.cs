@@ -1,13 +1,18 @@
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
+using System;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public List<Tank> tanks; //a renseigner
     private List<Tank> aliveTanks;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
+
+    [SerializeField] private GameObject restartButton;
+
     void Start()
     {
         instance = this;
@@ -27,11 +32,28 @@ public class GameManager : MonoBehaviour
         {
             EndOfGame(tanks[0]);
         }
+
+        ///TESTING///
+        try
+        {
+            deadTank.GetComponent<ProtoNPC>().enabled = false;
+        }
+        catch
+        {
+            deadTank.GetComponent<TankController>().enabled = false;
+        }
     }
 
     public void EndOfGame(Tank winningTank)
     {
         winningTank.roundWon++;
         Debug.Log(winningTank.player + "win, score : " + winningTank.roundWon);
+        restartButton.SetActive(true);
+    }
+
+    public void RestartGame()
+    {
+        ///TEMPORAIRE///
+        SceneManager.LoadScene("PhysicDev");
     }
 }

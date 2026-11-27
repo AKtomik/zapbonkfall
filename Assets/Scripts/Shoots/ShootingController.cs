@@ -60,11 +60,6 @@ public class ShootingController : MonoBehaviour
         }
     }
 
-    void FixedUpdate()
-    {
-        Debug.Log(_bulletLeft);
-    }
-
     // --- Public calls (called by Controllers) --- //
     public void SetDirection(Vector2 direction) /* To rotate tank */
     {
