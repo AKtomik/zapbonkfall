@@ -132,6 +132,7 @@ public class ShootingController : MonoBehaviour
     private Bullet SpawnBullet()
     {
         GameObject go = Instantiate(_simpleBullet, _firePoint.position, _firePoint.rotation);
+        Physics2D.IgnoreCollision(go.GetComponent<Collider2D>(), gameObject.GetComponent<Collider2D>(), true);
         return go.GetComponent<Bullet>();
     }
 }

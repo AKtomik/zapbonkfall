@@ -25,8 +25,25 @@ public class TouchOnlyController : MonoBehaviour
             return;
         }
 
+
+        // --- Handle mouse --- //
         if (InputManager.GetClickLifts().Length > 0)
             _shooter.ClickHandler(ClickType.Lift);
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            AimAt(Input.mousePosition);
+            _shooter.ClickHandler(ClickType.Tap);
+        }
+        else if (Input.GetMouseButton(0))
+        {
+            AimAt(Input.mousePosition);
+            _shooter.ClickHandler(ClickType.Hold);
+        }
+        else if (Input.GetMouseButtonUp(0))
+        {
+            _shooter.ClickHandler(ClickType.Lift);
+        }
     }
 
     private void AimAt(Vector2 screenPos)

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1935320224032621409}
   m_Layer: 0
   m_Name: Bullet
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -152,8 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09ff0fffbab195341a05f324c0b7fdbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  _speed: 4
+  _speed: 8
   _timeBeforeDestruction: 3
-  _resizeFactor: 0.3
-  _canMove: 1
-  resize: 0
+  _maxScaleMultiplier: 3
+  repulsiveForce: 8

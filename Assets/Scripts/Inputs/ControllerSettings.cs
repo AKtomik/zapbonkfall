@@ -13,6 +13,7 @@ public enum ShooterMode { SubMachineGun, ChargeGun, None }
 public class ControllerSettings : MonoBehaviour
 {
     [Header("[CONTROLLER SETTINGS]")]
+    [Tooltip("Choisir Touch Only pour jouer à la souris")]
     [SerializeField] private ControllerMode _controllerMode;
 
     [Header("[SHOOTER SETTINGS]")]

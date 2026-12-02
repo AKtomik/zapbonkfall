@@ -1687,7 +1687,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5140ad94694c4e94aa85734732fa43fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControllerSettings
-  _controllerMode: 1
+  _controllerMode: 0
   _shooterMode: 0
 --- !u!114 &1596490560
 MonoBehaviour:
