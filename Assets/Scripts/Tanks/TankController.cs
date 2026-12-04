@@ -17,9 +17,9 @@ public class TankController : NetworkBehaviour
 
     void Update()
     {
-        //rb.AddForce(moveSpeed * Time.deltaTime * InputManager.ReadMovement2D());
-        Vector2 axis = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
-        if (axis != Vector2.zero) Debug.Log("axis is moving here:" + axis);
-    	rb.AddForce(moveSpeed * Time.deltaTime * axis);
+        rb.AddForce(moveSpeed * Time.deltaTime * InputManager.ReadMovement2D());
+        //Vector2 axis = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
+        //if (axis != Vector2.zero) Debug.Log("axis is moving here:" + axis);
+    	//rb.AddForce(moveSpeed * Time.deltaTime * axis);
     }
 }

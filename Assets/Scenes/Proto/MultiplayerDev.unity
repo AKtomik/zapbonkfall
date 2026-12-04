@@ -708,11 +708,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5741013717738453731, guid: badfaf114f0515e4093da26bdef693ff, type: 3}
       propertyPath: cameraWidthUnits
-      value: 50
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 5741013717738453731, guid: badfaf114f0515e4093da26bdef693ff, type: 3}
       propertyPath: cameraHeightUnits
-      value: 50
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
