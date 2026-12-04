@@ -1,23 +1,25 @@
 using UnityEngine;
+using Unity.Netcode;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class TankController : MonoBehaviour
+public class TankController : NetworkBehaviour
 {
     [SerializeField] float moveSpeed = 1f;
     [SerializeField] float enableGyroAngleMax = 90f;
     
     Rigidbody2D rb;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         InputManager.EnableGyro(enableGyroAngleMax);
         rb = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-    	rb.AddForce(moveSpeed * Time.deltaTime * InputManager.ReadMovement2D());
+        //rb.AddForce(moveSpeed * Time.deltaTime * InputManager.ReadMovement2D());
+        Vector2 axis = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
+        if (axis != Vector2.zero) Debug.Log("axis is moving here:" + axis);
+    	rb.AddForce(moveSpeed * Time.deltaTime * axis);
     }
 }

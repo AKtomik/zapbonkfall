@@ -5,7 +5,7 @@ namespace NetworkSimple
 {
 	public class NetworkSimpleTank : NetworkBehaviour
 	{
-		public NetworkVariable<Vector3> NetPosition = new NetworkVariable<Vector3>();
+		//public NetworkVariable<Vector3> NetPosition = new NetworkVariable<Vector3>();
 
 		public override void OnNetworkSpawn()
 		{
@@ -23,19 +23,14 @@ namespace NetworkSimple
 		[Rpc(SendTo.Server)]
 		private void SubmitPositionRequestRpc(RpcParams rpcParams = default)
 		{
-			var randomPosition = GetRandomPositionOnPlane();
-			transform.position = randomPosition;
-			NetPosition.Value = randomPosition;
-		}
-
-		static Vector3 GetRandomPositionOnPlane()
-		{
-			return new Vector3(Random.Range(-10f, 10f), 1f, Random.Range(-10f, 10f));
+			//var randomPosition = GetRandomPositionOnPlane();
+			//transform.position = randomPosition;
+			//NetPosition.Value = randomPosition;
 		}
 
 		private void Update()
 		{
-			transform.position = NetPosition.Value;
+			//transform.position = NetPosition.Value;
 		}
 	}
 }
