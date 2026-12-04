@@ -702,17 +702,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: OrthoCam
       objectReference: {fileID: 0}
-    - target: {fileID: 2796932935535288470, guid: badfaf114f0515e4093da26bdef693ff, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5741013717738453731, guid: badfaf114f0515e4093da26bdef693ff, type: 3}
-      propertyPath: cameraWidthUnits
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 5741013717738453731, guid: badfaf114f0515e4093da26bdef693ff, type: 3}
-      propertyPath: cameraHeightUnits
-      value: 25
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::CameraScaler
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

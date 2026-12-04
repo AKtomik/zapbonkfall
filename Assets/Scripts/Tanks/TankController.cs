@@ -13,6 +13,7 @@ public class TankController : NetworkBehaviour
     {
         InputManager.EnableGyro(enableGyroAngleMax);
         rb = GetComponent<Rigidbody2D>();
+        if (IsOwner) PovManager.Instance.Follow(gameObject);
     }
 
     void Update()

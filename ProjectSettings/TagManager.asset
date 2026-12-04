@@ -13,13 +13,13 @@ TagManager:
   - 
   - Water
   - UI
+  - Player
+  - Projectiles
   - 
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Map Default
+  - Map Ground
+  - Map Obstacles
   - 
   - 
   - 
@@ -40,8 +40,20 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Back
+    uniqueID: 880621337
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Map
+    uniqueID: 280125405
+    locked: 0
+  - name: Player
+    uniqueID: 3937726915
+    locked: 0
+  - name: Front
+    uniqueID: 2852240353
     locked: 0
   m_RenderingLayers:
   - Default

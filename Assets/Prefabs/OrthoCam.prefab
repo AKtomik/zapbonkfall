@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4187914954316305509}
   - component: {fileID: 7900642815561451238}
   - component: {fileID: 5741013717738453731}
+  - component: {fileID: 7298581310142146088}
   m_Layer: 0
   m_Name: OrthoCam
   m_TagString: MainCamera
@@ -152,3 +153,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   cameraWidthUnits: 10
   cameraHeightUnits: 10
+--- !u!114 &7298581310142146088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2796932935535288470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 558b3621b066eac4487afbdc37267652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PovManager
+  ShowTopMostFoldoutHeaderGroup: 1
