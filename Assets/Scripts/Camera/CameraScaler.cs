@@ -6,8 +6,8 @@ public class CameraScaler : MonoBehaviour {
     private int currentWidth = 0;
     private int currentHeight = 0;
 
-    [SerializeField] float cameraWidthUnits = 33.5f;
-	[SerializeField] float cameraHeightUnits = 20f;
+    public float cameraWidthUnits = 33.5f;
+	public float cameraHeightUnits = 20f;
 
     private Camera cam;
 
