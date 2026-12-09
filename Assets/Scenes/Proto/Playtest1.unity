@@ -1833,7 +1833,7 @@ SpriteRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2720922381176439266, guid: f8b2fa81612e9b940823227767da7b21, type: 3}
-  m_Color: {r: 0.11012429, g: 1, b: 0, a: 1}
+  m_Color: {r: 0.81774235, g: 0, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2182,7 +2182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5bf7340b013d85449c0dfdf1a4de9c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  moveSpeed: 1500
+  moveSpeed: 2500
   enableGyroAngleMax: 45
 --- !u!212 &1731194404
 SpriteRenderer:
@@ -2828,12 +2828,12 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 833013857}
   - {fileID: 1522050454}
   - {fileID: 406907207}
   - {fileID: 690650401}
   - {fileID: 1127434220}
   - {fileID: 318483336}
+  - {fileID: 833013857}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3525,16 +3525,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8986090987640406887, guid: 5c319140bd0a7a044b70285bc623afcd, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8986090987640406887, guid: 5c319140bd0a7a044b70285bc623afcd, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8986090987640406887, guid: 5c319140bd0a7a044b70285bc623afcd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8986090987640406887, guid: 5c319140bd0a7a044b70285bc623afcd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8986090987640406887, guid: 5c319140bd0a7a044b70285bc623afcd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8986090987640406887, guid: 5c319140bd0a7a044b70285bc623afcd, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3562,6 +3570,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8986090987640406887, guid: 5c319140bd0a7a044b70285bc623afcd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8986090987640406887, guid: 5c319140bd0a7a044b70285bc623afcd, type: 3}
+      propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
