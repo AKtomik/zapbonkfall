@@ -1268,7 +1268,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   moveSpeed: 2000
-  enableGyroAngleMax: 90
+  enableGyroAngleMax: 45
 --- !u!50 &1736608935
 Rigidbody2D:
   serializedVersion: 5
