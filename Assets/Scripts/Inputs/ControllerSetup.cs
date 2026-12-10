@@ -1,14 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent (typeof(ControllerSettings))]
 public class ControllerSetup : MonoBehaviour
 {
     private ControllerSettings _settings;
-    [SerializeField] private GameObject _touchOnly;
-    [SerializeField] private GameObject _joystickAndButton;
-    [SerializeField] private GameObject _joystickShooter;
-    [SerializeField] private GameObject _joystickShooterDynamic;
-    [SerializeField] private GameObject _joystickShooterRelative;
+    [SerializeField] private Dictionary<ControllerMode, GameObject> _controlersCanvas;
 
     private void Awake()
     {
@@ -24,21 +21,11 @@ public class ControllerSetup : MonoBehaviour
 
     private void ApplyControlerMode(ControllerMode mode)
     {
-        
-        _touchOnly.SetActive(false);
-        _joystickAndButton.SetActive(false);
-        _joystickShooter.SetActive(false);
-        _joystickShooterDynamic.SetActive(false);
-        _joystickShooterRelative.SetActive(false);
-
-        switch (mode)
+        foreach (GameObject gameObject in _controlersCanvas.Values)
         {
-            case ControllerMode.TouchOnly: _touchOnly.SetActive(true); break;
-            case ControllerMode.JoystickAndButton: _joystickAndButton.SetActive(true); break;
-            case ControllerMode.JoystickShooter: _joystickShooter.SetActive(true); break;
-            case ControllerMode.JoystickShooterDynamic: _joystickShooterDynamic.SetActive(true); break;
-            case ControllerMode.JoystickShooterRelative: _joystickShooterRelative.SetActive(true); break;
+            gameObject.SetActive(false);
         }
+        _controlersCanvas[mode].SetActive(true);
     }
 }
 

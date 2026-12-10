@@ -13,7 +13,7 @@ public class JoystickController : MonoBehaviour
     [SerializeField] private bool _shootWithJoystick;
     [SerializeField] private bool _isDynamic;
     [SerializeField] private bool _isRelativeDynamic;
-    [SerializeField] private float _relativeSlidePowerFactor = 1f;
+    [SerializeField] private float _relativeSlideDirectionFactor = -1f;
 
     private Canvas _canvas;
     private Camera _worldCamera;
@@ -82,8 +82,8 @@ public class JoystickController : MonoBehaviour
         {
             if (_isRelativeDynamic)
             {
-                Vector2 direction = (_worldCamera.ScreenToWorldPoint(touch.position) - _shooter.transform.position).normalized;
-                _joystickBGrt.position = touch.position + direction * _radius * _relativeSlidePowerFactor;
+                Vector2 direction = (_shooter.transform.position - _worldCamera.ScreenToWorldPoint(touch.position)).normalized;
+                _joystickBGrt.position = touch.position + direction * _radius * _relativeSlideDirectionFactor;
             }
             else {
                 _joystickBGrt.position =  touch.position;
