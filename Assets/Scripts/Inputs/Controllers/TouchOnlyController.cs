@@ -3,6 +3,7 @@ using UnityEngine;
 public class TouchOnlyController : MonoBehaviour
 {
     [SerializeField] private ShootingController _shooter;
+    [SerializeField] private bool _oppose = false;
     private Camera _camera;
 
     private void Awake() => _camera = Camera.main;
@@ -31,7 +32,7 @@ public class TouchOnlyController : MonoBehaviour
 
     private void AimAt(Vector2 screenPos)
     {
-        Vector2 direction = _camera.ScreenToWorldPoint(screenPos) - _shooter.transform.position;
+        Vector2 direction = (_camera.ScreenToWorldPoint(screenPos) - _shooter.transform.position) * (_oppose ? -1 : 1);
         _shooter.SetDirection(direction);
     }
 }

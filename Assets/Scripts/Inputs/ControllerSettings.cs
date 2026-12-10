@@ -2,6 +2,7 @@ using UnityEngine;
 public enum ControllerMode
 {
     TouchOnly, /* Finger touch = Tank rotation + Shoot */
+    TouchOppose, /* Finger touch = Tank rotation + Shoot | oppose*/
     JoystickAndButton, /* Fixed joystick = Tank rotation | Button = Shoot */
     JoystickShooter, /* Special fixed joystick = Tank rotation + Shoot */
     JoystickShooterDynamic, /* Special dynamic joystick  = Tank rotation + Shoot 

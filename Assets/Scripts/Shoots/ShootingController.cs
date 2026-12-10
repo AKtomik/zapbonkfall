@@ -11,6 +11,10 @@ public class ShootingController : MonoBehaviour
 
     [Header("[BULLETS TYPES]")]
     [SerializeField] private GameObject _simpleBullet;
+    
+    [Header("[MOVEMENT]")]
+    [SerializeField] private bool progressiveRotation = false; // can be unatural asf 
+    [SerializeField] private float progressiveRotationSpeed = 2f;
 
     [Header("[TANK SETTINGS]")]
     [SerializeField] private float _rotationSpeed = 6f;
@@ -43,7 +47,9 @@ public class ShootingController : MonoBehaviour
     private void Update()
     {
         //Apply Rotation
-        transform.up = Vector3.RotateTowards(transform.up, _targetDirection, _rotationSpeed * Time.deltaTime, 0f);
+        transform.up = progressiveRotation 
+            ? Vector3.RotateTowards(transform.up, _targetDirection, _rotationSpeed * Time.deltaTime * progressiveRotationSpeed, 0f)
+            : _targetDirection;
 
 
         bulletText.text = _bulletLeft.ToString();

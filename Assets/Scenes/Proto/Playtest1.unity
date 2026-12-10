@@ -663,6 +663,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TouchOnlyController
   _shooter: {fileID: 1731194407}
+  _oppose: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1896,6 +1897,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1314189770}
   m_CullTransparentMesh: 1
+--- !u!1 &1376150031
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1376150032}
+  - component: {fileID: 1376150033}
+  m_Layer: 5
+  m_Name: '[Controls] - TouchOppose'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1376150032
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376150031}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1971110073}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1376150033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376150031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfa98f2033af3c4c946c6d7307ec8ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TouchOnlyController
+  _shooter: {fileID: 1731194407}
+  _oppose: 1
 --- !u!1 &1388366868
 GameObject:
   m_ObjectHideFlags: 0
@@ -2406,11 +2457,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 172fcca039ea6454ea1ae347c3e1fc3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControllerSetup
-  _touchOnly: {fileID: 406907206}
-  _joystickAndButton: {fileID: 690650400}
-  _joystickShooter: {fileID: 1127434219}
-  _joystickShooterDynamic: {fileID: 318483335}
-  _joystickShooterRelative: {fileID: 145921265}
+  _controlersCanvas:
+  - key: 0
+    value: {fileID: 406907206}
+  - key: 1
+    value: {fileID: 1376150031}
+  - key: 3
+    value: {fileID: 1127434219}
+  - key: 5
+    value: {fileID: 145921265}
+  - key: 4
+    value: {fileID: 318483335}
+  - key: 6
+    value: {fileID: 283830454}
+  - key: 2
+    value: {fileID: 690650400}
 --- !u!1 &1731194400
 GameObject:
   m_ObjectHideFlags: 0
@@ -3123,6 +3184,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 406907207}
+  - {fileID: 1376150032}
   - {fileID: 690650401}
   - {fileID: 1127434220}
   - {fileID: 318483336}
