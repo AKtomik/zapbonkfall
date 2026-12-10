@@ -8,6 +8,7 @@ public class ControllerSetup : MonoBehaviour
     [SerializeField] private GameObject _joystickAndButton;
     [SerializeField] private GameObject _joystickShooter;
     [SerializeField] private GameObject _joystickShooterDynamic;
+    [SerializeField] private GameObject _joystickShooterRelative;
 
     private void Awake()
     {
@@ -28,6 +29,7 @@ public class ControllerSetup : MonoBehaviour
         _joystickAndButton.SetActive(false);
         _joystickShooter.SetActive(false);
         _joystickShooterDynamic.SetActive(false);
+        _joystickShooterRelative.SetActive(false);
 
         switch (mode)
         {
@@ -35,6 +37,7 @@ public class ControllerSetup : MonoBehaviour
             case ControllerMode.JoystickAndButton: _joystickAndButton.SetActive(true); break;
             case ControllerMode.JoystickShooter: _joystickShooter.SetActive(true); break;
             case ControllerMode.JoystickShooterDynamic: _joystickShooterDynamic.SetActive(true); break;
+            case ControllerMode.JoystickShooterRelative: _joystickShooterRelative.SetActive(true); break;
         }
     }
 }

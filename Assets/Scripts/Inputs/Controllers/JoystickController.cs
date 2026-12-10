@@ -12,8 +12,11 @@ public class JoystickController : MonoBehaviour
     [SerializeField] private float _deadZone = 0.1f;
     [SerializeField] private bool _shootWithJoystick;
     [SerializeField] private bool _isDynamic;
+    [SerializeField] private bool _isRelativeDynamic;
+    [SerializeField] private float _relativeSlidePowerFactor = 1f;
 
     private Canvas _canvas;
+    private Camera _worldCamera;
     private Camera _uiCamera;
     private int _currentFingerId = -1;
 
@@ -23,6 +26,7 @@ public class JoystickController : MonoBehaviour
         if (_canvas == null) { Debug.LogError($" Canvas not auto assigned on {this.transform.parent.gameObject.name}");  }
 
         _uiCamera = (_canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : _canvas.worldCamera;
+        _worldCamera = Camera.main;
     }
 
     private void OnEnable() /* Dynamic joystick is hidden when screen isn't touched */
@@ -76,7 +80,14 @@ public class JoystickController : MonoBehaviour
 
         if (_isDynamic)
         {
-            _joystickBGrt.position = touch.position; 
+            if (_isRelativeDynamic)
+            {
+                Vector2 direction = (_worldCamera.ScreenToWorldPoint(touch.position) - _shooter.transform.position).normalized;
+                _joystickBGrt.position = touch.position + direction * _radius * _relativeSlidePowerFactor;
+            }
+            else {
+                _joystickBGrt.position =  touch.position;
+            }
             _joystickBGrt.gameObject.SetActive(true);
         }
 

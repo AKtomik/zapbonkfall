@@ -119,6 +119,42 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &145921265
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 145921266}
+  m_Layer: 5
+  m_Name: '[Controls] - JoystickShooterRelativeDynamic'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &145921266
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 145921265}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 716944487}
+  m_Father: {fileID: 1971110073}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &318483335
 GameObject:
   m_ObjectHideFlags: 0
@@ -823,6 +859,128 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &716944486
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 145921266}
+    m_Modifications:
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1080
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 1080
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5217783240270478942, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: m_Name
+      value: Joystick
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223733494272728120, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: _shooter
+      value: 
+      objectReference: {fileID: 1731194407}
+    - target: {fileID: 6223733494272728120, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: _isDynamic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223733494272728120, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: _isRelativeDynamic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223733494272728120, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: _shootWithJoystick
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6223733494272728120, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+      propertyPath: _relativeSlidePowerFactor
+      value: 2.5
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+--- !u!224 &716944487 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 440750754373172467, guid: 2bdee81b52348c64e8943e2abc1c81db, type: 3}
+  m_PrefabInstance: {fileID: 716944486}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -2023,37 +2181,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &1522050453
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1522050454}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1522050454
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1522050453}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1190.2098, y: -581.97595, z: 0}
-  m_LocalScale: {x: 2.662116, y: 2.662116, z: 2.662116}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1971110073}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1596490557
 GameObject:
   m_ObjectHideFlags: 0
@@ -2117,6 +2244,7 @@ MonoBehaviour:
   _joystickAndButton: {fileID: 690650400}
   _joystickShooter: {fileID: 1127434219}
   _joystickShooterDynamic: {fileID: 318483335}
+  _joystickShooterRelative: {fileID: 145921265}
 --- !u!1 &1731194400
 GameObject:
   m_ObjectHideFlags: 0
@@ -2828,11 +2956,11 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1522050454}
   - {fileID: 406907207}
   - {fileID: 690650401}
   - {fileID: 1127434220}
   - {fileID: 318483336}
+  - {fileID: 145921266}
   - {fileID: 833013857}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
