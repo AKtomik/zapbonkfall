@@ -34,18 +34,39 @@ public static class InputManager
 	}
 
 	// GYROSCOPE
-	private static float accelerationAngleForMax = 0f;
+	private static float accelerationAngleForMax = 90f;
+	private static Quaternion gyroCalibration = Quaternion.identity;
 
 	// enable gyro
 	public static void EnableGyro(float angleForMax = 90f)
 	{
-		EditGyro(angleForMax);
+		//EditGyro(angleForMax);
 		Input.gyro.enabled = true;
 	}
 
 	public static void EditGyro(float angleForMax)
 	{
 		accelerationAngleForMax = angleForMax;
+	}
+
+	// sensibility : 1 = max 90°, 2 = max 45°, 3 = max 30°
+	public static void SetGyroSensitivity(float sensitivity)
+	{
+		EditGyro(90f / Mathf.Max(0.01f, sensitivity));
+	}
+
+	// actual phone pos = neutral pos (0,0)
+	public static void CalibrateGyro()
+	{
+		Vector3 g = Input.acceleration;
+		if (g.sqrMagnitude < 0.01f) return; // pas de capteur (éditeur)
+		// rotation qui ramène la gravité actuelle sur celle d'un téléphone à plat (0,0,-1)
+		gyroCalibration = Quaternion.FromToRotation(g.normalized, Vector3.back);
+	}
+
+	public static void ResetGyroCalibration()
+	{
+		gyroCalibration = Quaternion.identity;
 	}
 
 	public static void DisableGyro()
@@ -68,10 +89,13 @@ public static class InputManager
 	// vector magnitude <= 1 (can be less)
 	public static Vector2 ReadMovement2D()
 	{
-		Vector2 dir = Vector3.zero;
-		
-		// acceleration from gyro
-		dir += new Vector2(Input.acceleration.x, Input.acceleration.y) * 90f / accelerationAngleForMax;
+		Vector2 dir = Vector2.zero;
+
+		// gyro : gravité ramenée dans le repère calibré, puis convertie en angles
+		Vector3 g = gyroCalibration * Input.acceleration.normalized;
+		float angleX = Mathf.Asin(Mathf.Clamp(g.x, -1f, 1f)) * Mathf.Rad2Deg;
+		float angleY = Mathf.Asin(Mathf.Clamp(g.y, -1f, 1f)) * Mathf.Rad2Deg;
+		dir += new Vector2(angleX, angleY) / accelerationAngleForMax;
 
 		// debug using keyboard
 		dir += new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
