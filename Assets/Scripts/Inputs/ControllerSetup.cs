@@ -10,16 +10,16 @@ public class ControllerSetup : MonoBehaviour
     private void Awake()
     {
         _settings = GetComponent<ControllerSettings>(); 
-        ApplyControlerMode(_settings.ControllerMode);
+        ApplyControllerMode(_settings.ControllerMode);
     }
 
-    public void OverrideControlerMode(ControllerMode mode)
+    public void OverrideControllerMode(ControllerMode mode)
     {
         //_settings._controllerMode = mode; im lazy its playtest use
-        ApplyControlerMode(mode);
+        ApplyControllerMode(mode);
     }
 
-    private void ApplyControlerMode(ControllerMode mode)
+    private void ApplyControllerMode(ControllerMode mode)
     {
         foreach (GameObject gameObject in _controlersCanvas.Values)
         {

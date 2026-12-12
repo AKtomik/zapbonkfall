@@ -66,6 +66,11 @@ public class ShootingController : MonoBehaviour
         }
     }
 
+    public void OverrideShootingMode(ShooterMode mode)
+    {
+        _shooterMode = mode;
+    }
+
     // --- Public calls (called by Controllers) --- //
     public void SetDirection(Vector2 direction) /* To rotate tank */
     {

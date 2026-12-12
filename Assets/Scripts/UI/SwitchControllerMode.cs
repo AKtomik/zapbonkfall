@@ -2,7 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-public class SwitchControlerMode : MonoBehaviour
+public class SwitchControllerMode : MonoBehaviour
 {
     public ControllerSetup controlScript;
     public TextMeshProUGUI textMeshButton;
@@ -18,7 +18,7 @@ public class SwitchControlerMode : MonoBehaviour
     {
         mode = (ControllerMode)(((int)mode + 1) % Enum.GetValues(typeof(ControllerMode)).Length);
         textMeshButton.text = mode.ToString();
-        Debug.Log("switch mode! " + mode);
-        controlScript.OverrideControlerMode(mode);
+        Debug.Log("switch controller mode! " + mode);
+        controlScript.OverrideControllerMode(mode);
     }
 }
