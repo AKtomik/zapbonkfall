@@ -26,7 +26,7 @@ public class Bullet : MonoBehaviour
     public void Charge(float t01)
     {
         transform.localScale = _baseScale * Mathf.Lerp(1f, _maxScaleMultiplier, t01);
-        repulsiveForce = Mathf.Lerp(1f, _maxScaleMultiplier, t01);
+        repulsiveForce = Mathf.Lerp(1f, _maxScaleMultiplier * 6, t01);
     }
 
     public void Launch()
@@ -38,6 +38,7 @@ public class Bullet : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-                Destroy(gameObject);
+        if(collision.gameObject.CompareTag("Tank")) //TEMP A RETIRER LORSQUE PROBLEME DE TIR CHARGE REGLE
+            Destroy(gameObject);
     }
 }
