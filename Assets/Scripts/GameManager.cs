@@ -7,8 +7,9 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
-    public List<Tank> tanks; //a renseigner
+    public List<Tank> tanks; //all players
     private List<Tank> aliveTanks;
+    [SerializeField] private GameObject canvasButton; //disable joysticks canvas
     
 
     [SerializeField] private GameObject restartButton;
@@ -41,6 +42,7 @@ public class GameManager : MonoBehaviour
         catch
         {
             deadTank.GetComponent<TankController>().enabled = false;
+            canvasButton.SetActive(false);
         }
     }
 

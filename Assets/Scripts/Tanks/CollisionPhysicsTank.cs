@@ -7,7 +7,7 @@ public class CollisionPhysicsTank : MonoBehaviour
     private float weight; //defensive power bump
 
     //temp
-    public float bumpForce; //wall bounce force
+    [SerializeField] private float bumpForce; //wall bounce force
     private void Start()
     {
         collisionForce = gameObject.GetComponent<Tank>().collisionForce; 
@@ -28,7 +28,12 @@ public class CollisionPhysicsTank : MonoBehaviour
         }
         else if (other.tag == "Wall")
         {
-            GetComponent<Rigidbody2D>().AddForce(impactDirection * (1 / weight  *bumpForce ), ForceMode2D.Impulse);
+            GetComponent<Rigidbody2D>().AddForce(impactDirection * (1 / weight * bumpForce ), ForceMode2D.Impulse);
+        }
+
+        else if (other.tag == "Bullet")
+        {
+            GetComponent<Rigidbody2D>().AddForce(-impactDirection * (1 / weight * other.GetComponent<Bullet>().repulsiveForce), ForceMode2D.Impulse);
         }
     }
 

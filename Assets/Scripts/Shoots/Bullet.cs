@@ -6,6 +6,7 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float _speed = 0.3f;
     [SerializeField] private float _timeBeforeDestruction = 1.2f;
     [SerializeField] private float _maxScaleMultiplier = 3f;
+    public float repulsiveForce;
 
     private bool _isLaunched;
     private Vector3 _baseScale;
@@ -21,10 +22,11 @@ public class Bullet : MonoBehaviour
             transform.position += transform.up * _speed * Time.deltaTime;
     }
 
-    // t01 : 0 = pas chargée, 1 = charge maximale
+    // t01 : 0 = pas chargï¿½e, 1 = charge maximale
     public void Charge(float t01)
     {
         transform.localScale = _baseScale * Mathf.Lerp(1f, _maxScaleMultiplier, t01);
+        repulsiveForce = Mathf.Lerp(1f, _maxScaleMultiplier, t01);
     }
 
     public void Launch()
@@ -36,6 +38,6 @@ public class Bullet : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log($"Bullet collide with {collision.collider.gameObject.name}");
+                Destroy(gameObject);
     }
 }
